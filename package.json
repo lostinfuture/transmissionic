@@ -1,6 +1,6 @@
 {
   "name": "transmissionic",
-  "version": "1.10.34",
+  "version": "1.10.35",
   "private": true,
   "scripts": {
     "serve": "vite",

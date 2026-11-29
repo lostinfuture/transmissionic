@@ -1255,21 +1255,42 @@ ion-toast {
   --background: var(--ink);
   --color: var(--surface);
   --border-radius: var(--radius-panel);
-  --width: min(760px, 92vw);
-  --max-width: min(760px, 92vw);
+  /* Settings content is the dialog minus 16px padding on each side. */
+  --width: min(728px, calc(100vw - 32px));
+  --max-width: min(728px, calc(100vw - 32px));
   --start: 0px;
   --end: 0px;
   font-family: var(--font);
   text-align: center;
 }
 
-ion-toast::part(wrapper),
+ion-toast::part(wrapper) {
+  width: min(728px, calc(100vw - 32px));
+  max-width: min(728px, calc(100vw - 32px));
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+  margin-inline: auto;
+  text-align: center;
+}
+
 ion-toast::part(content),
 ion-toast::part(message) {
   text-align: center;
 }
 
 @media (min-width: 768px) {
+  ion-toast {
+    --width: min(728px, calc(92vw - 32px)) !important;
+    --max-width: min(728px, calc(92vw - 32px)) !important;
+    --start: 0px !important;
+    --end: 0px !important;
+  }
+
+  ion-toast::part(wrapper) {
+    width: min(728px, calc(92vw - 32px)) !important;
+    max-width: min(728px, calc(92vw - 32px)) !important;
+  }
+
   /* Modals open as a centred dialog on desktop */
   ion-modal:not(.location-alert),
   ion-modal.sc-ion-modal-md-h:not(.location-alert),

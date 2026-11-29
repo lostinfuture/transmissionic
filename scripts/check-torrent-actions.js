@@ -116,8 +116,9 @@ assert.ok(menuCss.includes(".torrent-menu-bar"));
 assert.ok(menuCss.includes("display: none !important"));
 
 const pkg = JSON.parse(read("package.json"));
-assert.strictEqual(pkg.version, "1.10.34");
-assert.ok(css.includes("--width: min(760px, 92vw);"));
+assert.strictEqual(pkg.version, "1.10.35");
+assert.ok(css.includes("min(728px, calc(92vw - 32px))"));
+assert.ok(css.includes("ion-toast::part(wrapper)"));
 assert.ok(css.includes("ion-toast::part(message)"));
 assert.ok(read("src/services/Utils.ts").includes("name:port"));
 assert.ok(read("src/views/components/Trackers.vue").includes("header: Locale.tracker.one"));
