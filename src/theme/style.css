@@ -1254,7 +1254,19 @@ ion-action-sheet.torrent-menu .torrent-menu-close svg {
 ion-toast {
   --background: var(--ink);
   --color: var(--surface);
-  --border-radius: var(--radius-control);
+  --border-radius: var(--radius-panel);
+  --width: min(760px, 92vw);
+  --max-width: min(760px, 92vw);
+  --start: 0px;
+  --end: 0px;
+  font-family: var(--font);
+  text-align: center;
+}
+
+ion-toast::part(wrapper),
+ion-toast::part(content),
+ion-toast::part(message) {
+  text-align: center;
 }
 
 @media (min-width: 768px) {
