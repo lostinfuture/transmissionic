@@ -78,6 +78,7 @@ import {
   loadingController,
   alertController,
   actionSheetController,
+  createGesture,
   IonPage,
   IonHeader, 
   IonTitle, 
@@ -116,7 +117,15 @@ import TabController from '../services/TabController';
 import { TransmissionRPC } from '../services/TransmissionRPC';
 
 import { Emitter } from "../services/Emitter";
+import {
+  allowsBackSwipe,
+  backSwipeShouldClose,
+  backSwipeStartsAtEdge,
+} from "../services/backSwipe";
+import { torrentMenuEnter, torrentMenuLeave } from "../services/torrentMenu";
 import * as _ from 'lodash';
+
+const backSwipes = new WeakMap<object, { destroy: () => void }>();
 
 export default defineComponent({
   name: 'TorrentDetails',
@@ -225,6 +234,8 @@ export default defineComponent({
     const release = () => this.releaseDetails();
     this.privateState.unmountListener = release;
     Emitter.on("unmount-torrent-details", release);
+    Emitter.emit("swipe-enabled", false);
+    this.bindBackSwipe();
   },
   beforeUnmount() {
     this.releaseDetails();
@@ -242,6 +253,67 @@ export default defineComponent({
         this.privateState.refreshInterval = null;
       }
       this.tabController.destroy();
+      const swipe = backSwipes.get(this);
+      if(swipe){
+        swipe.destroy();
+        backSwipes.delete(this);
+      }
+      Emitter.emit("swipe-enabled", true);
+    },
+    bindBackSwipe() {
+      const el = this.$el as HTMLElement;
+      if(!el || backSwipes.has(this)) return;
+      let sheet: HTMLElement | null = null;
+      let sheetTransform = "";
+      const gesture = createGesture({
+        el,
+        gestureName: "torrent-back",
+        direction: "x",
+        threshold: 12,
+        canStart: (detail) => {
+          const coarse = window.matchMedia("(pointer: coarse)").matches;
+          if(!allowsBackSwipe(window.innerWidth, coarse)) return false;
+          if(this.overlayIsOpen()) return false;
+          const origin = el.getBoundingClientRect().left;
+          return backSwipeStartsAtEdge(detail.startX - origin, el.getBoundingClientRect().width);
+        },
+        onStart: () => {
+          sheet = el.closest("ion-modal") as HTMLElement | null;
+          if(!sheet){
+            const open = document.querySelectorAll("ion-modal");
+            sheet = open.length ? open[open.length - 1] as HTMLElement : null;
+          }
+          sheetTransform = sheet ? sheet.style.transform : "";
+        },
+        onMove: (detail) => {
+          if(!sheet || detail.deltaX <= 0) return;
+          sheet.style.transform = `translate3d(${detail.deltaX}px, 0, 0)`;
+        },
+        onEnd: (detail) => {
+          const width = el.getBoundingClientRect().width;
+          const close = backSwipeShouldClose(detail.deltaX, detail.deltaY, width);
+          if(sheet && !close){
+            const moving = sheet;
+            moving.style.transition = "transform 160ms ease-out";
+            const done = () => {
+              moving.style.transition = "";
+              moving.removeEventListener("transitionend", done);
+            };
+            moving.addEventListener("transitionend", done);
+          }
+          if(sheet) sheet.style.transform = sheetTransform;
+          if(close) this.modalClose();
+        },
+      });
+      gesture.enable(true);
+      backSwipes.set(this, gesture);
+    },
+    overlayIsOpen() {
+      const overlays = document.querySelectorAll("ion-action-sheet, ion-alert, ion-popover, ion-loading");
+      for(const overlay of overlays){
+        if(!overlay.classList.contains("overlay-hidden")) return true;
+      }
+      return false;
     },
     addTracker() {
       Emitter.emit("add-tracker");
@@ -404,6 +476,9 @@ export default defineComponent({
       const actionSheet = await actionSheetController
         .create({
           buttons: buttons,
+          cssClass: "torrent-menu",
+          enterAnimation: torrentMenuEnter,
+          leaveAnimation: torrentMenuLeave,
         });
       return actionSheet.present();
     },

@@ -107,6 +107,18 @@ async function run() {
   assert.deepStrictEqual(httpsCalls, ['./egress.json']);
   assert.strictEqual(fromHttps, null);
 
+  const back = load('src/services/backSwipe.ts');
+  assert.strictEqual(back.allowsBackSwipe(390, false), true);
+  assert.strictEqual(back.allowsBackSwipe(1200, false), false);
+  assert.strictEqual(back.allowsBackSwipe(1200, true), true);
+  assert.strictEqual(back.backSwipeStartsAtEdge(12, 390), true);
+  assert.strictEqual(back.backSwipeStartsAtEdge(200, 390), false);
+  assert.strictEqual(back.backSwipeStartsAtEdge(-1, 390), false);
+  assert.strictEqual(back.backSwipeShouldClose(90, 10, 390), true);
+  assert.strictEqual(back.backSwipeShouldClose(20, 0, 390), false);
+  assert.strictEqual(back.backSwipeShouldClose(90, 120, 390), false);
+  assert.strictEqual(back.backSwipeShouldClose(-90, 0, 390), false);
+
   // Mobile menu swipe edge threshold reaches past center of screen.
   assert.strictEqual(gesture.computeMenuMaxEdgeStart(390), 254);
   assert.strictEqual(gesture.computeMenuMaxEdgeStart(430), 280);

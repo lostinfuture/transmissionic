@@ -73,8 +73,25 @@ assert.strictEqual(locale.resumeAll, "Resume all");
 const defaults = JSON.parse(read("public/default.json"));
 assert.deepStrictEqual(defaults, {});
 
+const details = read("src/views/TorrentDetails.vue");
+assert.ok(details.includes('cssClass: "torrent-menu"'));
+assert.ok(details.includes("enterAnimation: torrentMenuEnter"));
+assert.ok(details.includes("leaveAnimation: torrentMenuLeave"));
+assert.ok(details.includes("bindBackSwipe()"));
+assert.ok(details.includes('Emitter.emit("swipe-enabled", false)'));
+assert.ok(details.includes('Emitter.emit("swipe-enabled", true)'));
+assert.ok(details.includes("this.modalClose()"));
+
+const css = read("src/theme/style.css");
+assert.ok(css.includes("ion-action-sheet.torrent-menu .action-sheet-wrapper"));
+assert.ok(css.includes("width: min(440px, 92vw) !important"));
+assert.ok(css.includes("border-radius: var(--radius-panel)"));
+const menuCss = css.slice(css.indexOf("ion-action-sheet.torrent-menu"));
+assert.ok(menuCss.includes("border: 1px solid var(--line)"));
+assert.ok(menuCss.includes("min-height: 52px"));
+
 const pkg = JSON.parse(read("package.json"));
-assert.strictEqual(pkg.version, "1.10.27");
+assert.strictEqual(pkg.version, "1.10.28");
 assert.ok(pkg.scripts && pkg.scripts.test);
 assert.strictEqual(pkg.devDependencies["@types/node"], "^26.0.0");
 assert.ok(!("chart.js" in pkg.dependencies));

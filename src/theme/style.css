@@ -1101,6 +1101,87 @@ ion-alert .alert-button-role-destructive {
   color: var(--negative);
 }
 
+/* Torrent actions: a centred card, same chrome as the torrent window. */
+ion-action-sheet.torrent-menu {
+  --background: var(--surface);
+  --button-color: var(--ink);
+  --button-background: var(--surface);
+  --button-background-hover: var(--raised);
+  --button-background-hover-opacity: 1;
+  --button-background-focused: var(--raised);
+  --button-background-focused-opacity: 1;
+  --button-background-activated: var(--active);
+  --button-background-activated-opacity: 1;
+  --button-background-selected: var(--active);
+  --button-background-selected-opacity: 1;
+  --ripple-color: transparent;
+  --width: min(440px, 92vw);
+  --max-width: min(440px, 92vw);
+  font-family: var(--font);
+}
+
+ion-action-sheet.torrent-menu .action-sheet-wrapper {
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: min(440px, 92vw) !important;
+  max-width: min(440px, 92vw) !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: auto !important;
+  transform: none !important;
+  pointer-events: none;
+}
+
+ion-action-sheet.torrent-menu .action-sheet-container {
+  height: auto !important;
+  max-height: calc(100% - 32px) !important;
+  width: 100%;
+  justify-content: center !important;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+ion-action-sheet.torrent-menu .action-sheet-group,
+ion-action-sheet.torrent-menu .action-sheet-group-cancel {
+  background: var(--surface);
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  padding: 0 !important;
+}
+
+ion-action-sheet.torrent-menu .action-sheet-group-cancel {
+  border-top: 1px solid var(--rule);
+}
+
+ion-action-sheet.torrent-menu .action-sheet-button {
+  --button-color: var(--ink);
+  min-height: 52px;
+  padding: 12px 16px;
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  font-weight: 500;
+  text-align: start;
+  color: var(--ink);
+}
+
+ion-action-sheet.torrent-menu .action-sheet-button + .action-sheet-button {
+  box-shadow: inset 0 1px 0 var(--rule);
+}
+
+ion-action-sheet.torrent-menu .action-sheet-button.action-sheet-destructive {
+  --button-color: var(--negative);
+  color: var(--negative);
+}
+
 ion-action-sheet .action-sheet-title {
   color: var(--muted);
   font-size: var(--fs-small);
