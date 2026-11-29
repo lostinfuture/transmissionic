@@ -306,8 +306,11 @@ export default defineComponent({
       return alert.present();
     },
     async trackerActions(tracker: Record<string,any>) {
+      const caption = Utils.trackerDomain(tracker.announce || tracker.host).domain
+        || Utils.trackerDomain(tracker.host).domain
+        || "";
       return openMenu({
-        header: Utils.trackerDomain(tracker.host).domain,
+        header: caption,
         buttons: [
             {
               text: Locale.actions.editAddress,

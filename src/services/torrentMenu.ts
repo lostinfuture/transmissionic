@@ -18,7 +18,7 @@ const CLOSE_PATH =
   "M400 145.49 366.51 112 256 222.51 145.49 112 112 145.49 222.51 256 112 366.51 145.49 400 256 289.49 366.51 400 400 366.51 289.49 256 400 145.49z";
 
 export async function openMenu(options: { header: string; buttons: MenuButton[] }) {
-  const header = options.header;
+  const header = options.header || "";
   const buttons = options.buttons
     .filter((button) => button.role !== "cancel")
     .map((button) => ({
@@ -27,26 +27,28 @@ export async function openMenu(options: { header: string; buttons: MenuButton[] 
       handler: button.handler,
     }));
   const sheet = await actionSheetController.create({
-    header,
+    header: header || undefined,
     buttons,
     cssClass: "torrent-menu",
     enterAnimation: torrentMenuEnter,
     leaveAnimation: torrentMenuLeave,
   });
-  mountMenuCaption(sheet, header);
-  sheet.addEventListener("ionActionSheetWillPresent", () => mountMenuCaption(sheet, header));
+  const paint = () => mountMenuCaption(sheet, header);
+  paint();
+  sheet.addEventListener("ionActionSheetWillPresent", paint);
+  sheet.addEventListener("ionActionSheetDidPresent", paint);
   return sheet.present();
 }
 
 function mountMenuCaption(sheet: MenuSheet, header: string) {
-  const title = sheet.querySelector(".action-sheet-title");
-  if (!title || title.querySelector(".torrent-menu-close")) return;
+  const container = sheet.querySelector(".action-sheet-container");
+  if (!container || container.querySelector(".torrent-menu-bar")) return;
 
   const label = document.createElement("span");
   label.className = "torrent-menu-caption";
   label.textContent = header;
-  if (title.id) {
-    label.id = `${title.id}-label`;
+  if (header) {
+    label.id = `${sheet.id || "torrent-menu"}-caption`;
     sheet.setAttribute("aria-labelledby", label.id);
   }
 
@@ -61,7 +63,11 @@ function mountMenuCaption(sheet: MenuSheet, header: string) {
     void sheet.dismiss();
   });
 
-  title.replaceChildren(label, close);
+  const bar = document.createElement("div");
+  bar.className = "torrent-menu-bar";
+  bar.append(label, close);
+  container.prepend(bar);
+  sheet.classList.add("torrent-menu-ready");
 }
 
 function closeIcon(): SVGSVGElement {

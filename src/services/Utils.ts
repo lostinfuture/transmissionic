@@ -125,16 +125,23 @@ export const Utils = {
   },
 
   trackerDomain(host: string): Record<string,any>{
-    let result={};
-    //eslint-disable-next-line
-    const regex = /^(\w+):\/\/([\w\d\.-]+):?(\d+)?/;
-    const matchs = host.match(regex);
-    if(matchs){
-      result = {
-        protocol:matchs[1],
-        domain:matchs[2],
-        port:matchs[3] || 80
-      }
+    const result: Record<string, any> = {};
+    if (typeof host !== "string" || host.length === 0) return result;
+    // Transmission's tracker host is often "name:port" with no scheme.
+    const url = host.match(/^(\w+):\/\/([\w\d.-]+)(?::(\d+))?/);
+    if (url) {
+      return {
+        protocol: url[1],
+        domain: url[2],
+        port: url[3] || 80
+      };
+    }
+    const bare = host.match(/^([\w\d.-]+)(?::(\d+))?/);
+    if (bare) {
+      return {
+        domain: bare[1],
+        port: bare[2] || 80
+      };
     }
     return result;
   },
