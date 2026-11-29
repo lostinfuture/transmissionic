@@ -152,6 +152,7 @@ import { LocaleController } from "../services/LocaleController";
 import { Utils } from "../services/Utils";
 import { Emitter } from "../services/Emitter";
 import { computeMenuMaxEdgeStart } from "../services/menuGesture";
+import { nextTorrentPoll, torrentPollOnVisible } from "../services/torrentPoll";
 import * as _ from 'lodash';
 
 export default defineComponent({
@@ -366,9 +367,11 @@ export default defineComponent({
       this.privateState.selectedFilter=index-1;
     })
     Emitter.on('select-server', (i: any) => { this.selectServer(i) })
+    document.addEventListener('visibilitychange', this.onPageVisible);
   },
   beforeUnmount() {
     window.removeEventListener('resize', this.onViewportResize);
+    document.removeEventListener('visibilitychange', this.onPageVisible);
   },
   computed: {
     menuMaxEdgeStart: function(): number {
@@ -394,12 +397,28 @@ export default defineComponent({
       this.openServerDetailsModal(this.privateState.serverList.length,e,true);
     },
 
+    applyTorrentPoll(poll: "skip" | "full" | "delta") {
+      if(poll==="full") this.getTorrents(false, false);
+      else if(poll==="delta") this.getTorrents(false, true);
+    },
+
+    onPageVisible() {
+      if(document.visibilityState!=="visible") return;
+      this.applyTorrentPoll(torrentPollOnVisible({
+        loading: this.privateState.connectionStatus.loading,
+        hasServer: this.privateState.serverList.length>0,
+      }));
+    },
+
     setRefreshInterval() {
       clearInterval(this.privateState.refresh);
       this.privateState.refresh = setInterval(() => {
-        if(!this.privateState.connectionStatus.loading && this.privateState.connectionStatus.error=="") { 
-          this.getTorrents(false, true)
-        }
+        this.applyTorrentPoll(nextTorrentPoll({
+          loading: this.privateState.connectionStatus.loading,
+          hidden: document.visibilityState==="hidden",
+          error: this.privateState.connectionStatus.error,
+          hasServer: this.privateState.serverList.length>0,
+        }));
       },this.sharedState.refreshInterval*1000);
     },
 
@@ -543,9 +562,10 @@ export default defineComponent({
     },
 
     async getTorrents(clean=false, refresh=false) {
+      if(this.privateState.connectionStatus.loading && !clean) return;
+      this.privateState.connectionStatus.loading=true;
       const isModalOpened = await modalController.getTop();
       if(!isModalOpened || clean){
-        this.privateState.connectionStatus.loading=true;
         if(clean){
           this.setRefreshInterval();
           this.privateState.connectionStatus.error="";
@@ -567,6 +587,9 @@ export default defineComponent({
           .then(() => {
             this.privateState.connectionStatus.loading=false;
           })
+      }
+      else {
+        this.privateState.connectionStatus.loading=false;
       }
     },
 
