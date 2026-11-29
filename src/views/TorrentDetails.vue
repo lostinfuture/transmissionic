@@ -123,7 +123,7 @@ import {
   backSwipeShouldClose,
   backSwipeStartsAtEdge,
 } from "../services/backSwipe";
-import { torrentMenuEnter, torrentMenuLeave } from "../services/torrentMenu";
+import { openMenu } from "../services/torrentMenu";
 import * as _ from 'lodash';
 
 const backSwipes = new WeakMap<object, { destroy: () => void }>();
@@ -471,14 +471,7 @@ export default defineComponent({
         },
       ]
 
-      const actionSheet = await actionSheetController
-        .create({
-          buttons: buttons,
-          cssClass: "torrent-menu",
-          enterAnimation: torrentMenuEnter,
-          leaveAnimation: torrentMenuLeave,
-        });
-      return actionSheet.present();
+      return openMenu({ buttons });
     },
     copyMagnet() {
       Utils.clipboardCopy(this.privateState.details.magnetLink)

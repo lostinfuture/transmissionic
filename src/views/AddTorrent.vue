@@ -197,7 +197,6 @@ import {
   modalController,
   alertController,
   loadingController,
-  actionSheetController,
   IonPage,
   IonContent, 
   IonHeader, 
@@ -242,6 +241,7 @@ import { LocaleController } from "../services/LocaleController";
 import { Emitter } from "../services/Emitter";
 import { TransmissionRPC } from "../services/TransmissionRPC";
 import { UserSettings } from '../services/UserSettings';
+import { openMenu } from "../services/torrentMenu";
 import * as _ from 'lodash';
 
 export default defineComponent({
@@ -555,17 +555,10 @@ export default defineComponent({
           }
         }
       })
-      buttons.push({
-        text: Locale.actions.cancel,
-        role: 'cancel'
-      })
-
-      const actionSheet = await actionSheetController
-        .create({
-          header: Locale.servers,
-          buttons
-        });
-      return actionSheet.present();
+      return openMenu({
+        header: Locale.servers,
+        buttons
+      });
     }
   },
 });
@@ -598,8 +591,10 @@ p {
 }
 
 .info-block.code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 12.5px;
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.55;
 }
 
 .torrent {

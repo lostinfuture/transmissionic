@@ -70,10 +70,10 @@
 </template>
 
 <script lang="ts">
+import { openMenu } from "../../services/torrentMenu";
 import { defineComponent, inject } from 'vue';
 import { 
   alertController,
-  actionSheetController,
   IonCheckbox,
   IonIcon,
   IonChip,
@@ -261,29 +261,23 @@ export default defineComponent({
       Utils.responseToast(title)
     },
     async fileActions(file: Record<string, any>) {
-      const actionSheet = await actionSheetController
-        .create({
-          header: file.name,
-          buttons: [
-            {
-              text: Locale.actions.rename,
-              handler: () => {
-                this.fileRename(file);
-              },
+      return openMenu({
+        header: file.name,
+        buttons: [
+          {
+            text: Locale.actions.rename,
+            handler: () => {
+              this.fileRename(file);
             },
-            {
-              text: Locale.priority.priority,
-              handler: () => {
-                this.filePriority(file);
-              },
+          },
+          {
+            text: Locale.priority.priority,
+            handler: () => {
+              this.filePriority(file);
             },
-            {
-              text: Locale.actions.cancel,
-              role: 'cancel',
-            },
-          ],
-        });
-      return actionSheet.present();
+          },
+        ],
+      });
     },
     async fileRename(file: Record<string, any>){
       const alert = await alertController

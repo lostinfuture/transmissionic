@@ -258,6 +258,7 @@ import Torrent from './components/Torrent.vue'
 import OrderPopover from './components/OrderPopover.vue'
 import { TransmissionRPC } from "../services/TransmissionRPC";
 import { UserSettings } from "../services/UserSettings";
+import { openMenu } from "../services/torrentMenu";
 import { FileHandler } from "../services/FileHandler";
 import { LocaleController } from "../services/LocaleController";
 import { Shortcuts } from '../services/Shortcuts';
@@ -665,18 +666,12 @@ export default defineComponent({
             this.removeTorrents(selection)
           },
         },
-        {
-          text: Locale.actions.cancel,
-          role: 'cancel'
-        },
       ];
 
-      const actionSheet = await actionSheetController
-        .create({
-          header: (this.privateState.selection.length==0) ? torrent.name : Locale.selection,
-          buttons
-        });
-      return actionSheet.present();
+      return openMenu({
+        header: (this.privateState.selection.length==0) ? torrent.name : Locale.selection,
+        buttons
+      });
     },
     async setLocation(torrentIds: Array<number>) {
       const list = this.getTorrentsByIds(torrentIds);

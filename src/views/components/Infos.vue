@@ -298,8 +298,10 @@ export default defineComponent({
 }
 
 .info-block.code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 12.5px;
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.55;
   color: var(--muted);
 }
 

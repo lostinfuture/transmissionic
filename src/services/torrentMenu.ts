@@ -1,6 +1,31 @@
-// The torrent action menu is a centred card. Ionic's own sheet animation
+// Every action menu is the same centred card. Ionic's own sheet animation
 // slides that card up from the bottom, so these builders only fade it.
-import { createAnimation } from "@ionic/vue";
+// A Cancel row is omitted: tapping outside the card dismisses it.
+import { actionSheetController, createAnimation } from "@ionic/vue";
+
+type MenuButton = {
+  text?: string;
+  role?: string;
+  handler?: () => boolean | void | Promise<boolean | void>;
+};
+
+export async function openMenu(options: { header?: string; buttons: MenuButton[] }) {
+  const buttons = options.buttons
+    .filter((button) => button.role !== "cancel")
+    .map((button) => ({
+      text: button.text,
+      role: button.role || undefined,
+      handler: button.handler,
+    }));
+  const sheet = await actionSheetController.create({
+    header: options.header,
+    buttons,
+    cssClass: "torrent-menu",
+    enterAnimation: torrentMenuEnter,
+    leaveAnimation: torrentMenuLeave,
+  });
+  return sheet.present();
+}
 
 function overlayFade(baseEl: HTMLElement, opening: boolean) {
   const animation = createAnimation()

@@ -115,8 +115,8 @@
 
 <script lang="ts">
 import { defineComponent, inject } from 'vue';
+import { openMenu } from "../../services/torrentMenu";
 import { 
-  actionSheetController,
   alertController,
   IonContent,
   IonList,
@@ -306,10 +306,9 @@ export default defineComponent({
       return alert.present();
     },
     async trackerActions(tracker: Record<string,any>) {
-      const actionSheet = await actionSheetController
-        .create({
-          header: Utils.trackerDomain(tracker.host).domain,
-          buttons: [
+      return openMenu({
+        header: Utils.trackerDomain(tracker.host).domain,
+        buttons: [
             {
               text: Locale.actions.editAddress,
               handler: () => {
@@ -337,13 +336,8 @@ export default defineComponent({
                   })
               },
             },
-            {
-              text: Locale.actions.cancel,
-              role: 'cancel'
-            },
           ],
-        });
-      return actionSheet.present();
+      });
     },
   }
 })
@@ -431,8 +425,10 @@ ion-item.tracker-header-item {
 }
 
 .info-block.code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 12.5px;
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.55;
   color: var(--muted);
 }
 
