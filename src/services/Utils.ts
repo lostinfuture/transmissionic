@@ -42,6 +42,7 @@ function toastContentBox(): DOMRect | null {
   const lists = Array.from(scope.querySelectorAll("ion-list"));
   for (const list of lists) {
     if (!(list instanceof HTMLElement)) continue;
+    if (list.closest("ion-menu")) continue;
     const bounds = list.getBoundingClientRect();
     if (bounds.width >= 120 && bounds.height >= 24) return bounds;
   }

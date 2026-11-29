@@ -116,12 +116,13 @@ assert.ok(menuCss.includes(".torrent-menu-bar"));
 assert.ok(menuCss.includes("display: none !important"));
 
 const pkg = JSON.parse(read("package.json"));
-assert.strictEqual(pkg.version, "1.10.36");
+assert.strictEqual(pkg.version, "1.10.37");
 assert.ok(css.includes("ion-toast::part(message)"));
 const utilsSource = read("src/services/Utils.ts");
 assert.ok(utilsSource.includes("name:port"));
 assert.ok(utilsSource.includes("toast-wrapper"));
 assert.ok(utilsSource.includes("getBoundingClientRect"));
+assert.ok(utilsSource.includes("ion-menu"));
 
 assert.ok(read("src/views/components/Trackers.vue").includes("header: Locale.tracker.one"));
 assert.ok(!read("src/views/components/Infos.vue").includes("ui-monospace"));
