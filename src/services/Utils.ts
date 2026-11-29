@@ -26,6 +26,47 @@ declare global {
 
 const ipToCountryList: Record<string,any> = {};
 
+// The toast wrapper stretches to the viewport unless its box is set on the element.
+function toastContentBox(): DOMRect | null {
+  const modals = Array.from(document.querySelectorAll("ion-modal"));
+  let scope: ParentNode = document;
+  for (let i = modals.length - 1; i >= 0; i--) {
+    const modal = modals[i];
+    if (!(modal instanceof HTMLElement)) continue;
+    if (modal.classList.contains("overlay-hidden")) continue;
+    const bounds = modal.getBoundingClientRect();
+    if (bounds.width < 80 || bounds.height < 80) continue;
+    scope = modal;
+    break;
+  }
+  const lists = Array.from(scope.querySelectorAll("ion-list"));
+  for (const list of lists) {
+    if (!(list instanceof HTMLElement)) continue;
+    const bounds = list.getBoundingClientRect();
+    if (bounds.width >= 120 && bounds.height >= 24) return bounds;
+  }
+  return null;
+}
+
+function placeToast(toast: HTMLElement): void {
+  const wrapper = toast.shadowRoot?.querySelector(".toast-wrapper");
+  if (!(wrapper instanceof HTMLElement)) return;
+  const box = toastContentBox();
+  if (!box) return;
+  const host = toast.getBoundingClientRect();
+  const left = Math.max(0, Math.round(box.left - host.left));
+  const width = Math.round(box.width);
+  wrapper.style.setProperty("width", `${width}px`, "important");
+  wrapper.style.setProperty("max-width", `${width}px`, "important");
+  wrapper.style.setProperty("margin-left", "0px", "important");
+  wrapper.style.setProperty("margin-right", "0px", "important");
+  wrapper.style.setProperty("left", `${left}px`, "important");
+  wrapper.style.setProperty("right", "auto", "important");
+  wrapper.style.setProperty("inset-inline-start", `${left}px`, "important");
+  wrapper.style.setProperty("inset-inline-end", "auto", "important");
+}
+
+
 const historyGuard = createHistoryGuard(() => {
   history.go(1);
 });
@@ -225,7 +266,11 @@ export const Utils = {
       duration: 2000,
       position: 'bottom'
     });
+    const place = () => placeToast(toast);
+    toast.addEventListener("ionToastWillPresent", place);
+    toast.addEventListener("ionToastDidPresent", place);
     await toast.present();
+    place();
   },
 
   localizeError(error: string): string{
