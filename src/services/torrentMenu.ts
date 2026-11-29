@@ -27,7 +27,6 @@ export async function openMenu(options: { header: string; buttons: MenuButton[] 
       handler: button.handler,
     }));
   const sheet = await actionSheetController.create({
-    header: header || undefined,
     buttons,
     cssClass: "torrent-menu",
     enterAnimation: torrentMenuEnter,

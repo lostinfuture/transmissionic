@@ -1182,7 +1182,9 @@ ion-action-sheet.torrent-menu .action-sheet-button.action-sheet-destructive {
   color: var(--negative);
 }
 
-ion-action-sheet.torrent-menu.torrent-menu-ready .action-sheet-title {
+ion-action-sheet.torrent-menu .action-sheet-title,
+ion-action-sheet.torrent-menu .action-sheet-title.sc-ion-action-sheet-md,
+ion-action-sheet.torrent-menu .action-sheet-title.sc-ion-action-sheet-ios {
   display: none !important;
 }
 
@@ -1201,26 +1203,6 @@ ion-action-sheet.torrent-menu .torrent-menu-bar {
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.25;
-}
-
-ion-action-sheet.torrent-menu .action-sheet-title,
-ion-action-sheet.torrent-menu .action-sheet-title.sc-ion-action-sheet-md,
-ion-action-sheet.torrent-menu .action-sheet-title.sc-ion-action-sheet-ios {
-  display: flex !important;
-  align-items: center !important;
-  gap: 4px;
-  background: var(--surface);
-  color: var(--ink) !important;
-  font-family: var(--font);
-  font-size: var(--fs-section) !important;
-  font-weight: 600 !important;
-  letter-spacing: -0.01em;
-  line-height: 1.25;
-  min-height: 52px;
-  padding: 6px 6px 6px 16px !important;
-  border-bottom: 1px solid var(--line);
-  text-align: start !important;
-  white-space: nowrap;
 }
 
 ion-action-sheet.torrent-menu .torrent-menu-caption {
