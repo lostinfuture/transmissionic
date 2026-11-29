@@ -2,9 +2,6 @@
   <ion-page>
     <ion-header>
       <ion-toolbar>
-        <ion-buttons slot="start">
-          <ion-back-button defaultHref="#" text="" @click="modalClose()"></ion-back-button>
-        </ion-buttons>
         <ion-title>{{privateState.details.name}}</ion-title>
         <ion-buttons slot="end">
           <ion-button 
@@ -22,6 +19,9 @@
           </ion-button>
           <ion-button @click="torrentActions()" fill="clear" v-else aria-label="Actions">
             <ion-icon slot="icon-only" :ios="ellipsisVerticalOutline" :md="ellipsisVerticalSharp"></ion-icon>
+          </ion-button>
+          <ion-button @click="modalClose()" fill="clear" aria-label="Close">
+            <ion-icon slot="icon-only" :ios="closeOutline" :md="closeSharp"></ion-icon>
           </ion-button>
         </ion-buttons>
       </ion-toolbar>
@@ -84,7 +84,6 @@ import {
   IonTitle, 
   IonToolbar,
   IonButtons,
-  IonBackButton,
   IonSegment,
   IonSegmentButton,
   IonLabel,
@@ -100,6 +99,8 @@ import {
   saveSharp,
   ellipsisVerticalOutline,
   ellipsisVerticalSharp,
+  closeOutline,
+  closeSharp,
   add
 } from 'ionicons/icons';
 import { Locale } from "../services/Locale";
@@ -142,7 +143,6 @@ export default defineComponent({
     IonTitle, 
     IonToolbar,
     IonButtons,
-    IonBackButton,
     IonSegment,
     IonSegmentButton,
     IonLabel,
@@ -211,6 +211,8 @@ export default defineComponent({
       saveSharp,
       ellipsisVerticalOutline,
       ellipsisVerticalSharp,
+      closeOutline,
+      closeSharp,
       add
     }
   },
@@ -466,10 +468,6 @@ export default defineComponent({
             actionSheetController.dismiss();
             this.removeTorrents();
           },
-        },
-        {
-          text: Locale.actions.cancel,
-          role: 'cancel'
         },
       ]
 

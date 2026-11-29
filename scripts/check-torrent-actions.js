@@ -74,7 +74,16 @@ const defaults = JSON.parse(read("public/default.json"));
 assert.deepStrictEqual(defaults, {});
 
 const details = read("src/views/TorrentDetails.vue");
+assert.ok(!details.includes("ion-back-button"));
+assert.ok(details.includes('aria-label="Close"'));
 assert.ok(details.includes('cssClass: "torrent-menu"'));
+const torrentActions = details.slice(details.indexOf("async torrentActions"), details.indexOf('cssClass: "torrent-menu"'));
+assert.ok(torrentActions.includes("Locale.actions.remove"));
+assert.ok(!torrentActions.includes("role: 'cancel'"));
+const settings = read("src/views/Settings.vue");
+assert.ok(!settings.includes("ion-back-button"));
+assert.ok(settings.includes("{{ Locale.settings }}"));
+assert.ok(settings.includes('aria-label="Close"'));
 assert.ok(details.includes("enterAnimation: torrentMenuEnter"));
 assert.ok(details.includes("leaveAnimation: torrentMenuLeave"));
 assert.ok(details.includes("bindBackSwipe()"));
@@ -91,7 +100,7 @@ assert.ok(menuCss.includes("border: 1px solid var(--line)"));
 assert.ok(menuCss.includes("min-height: 52px"));
 
 const pkg = JSON.parse(read("package.json"));
-assert.strictEqual(pkg.version, "1.10.28");
+assert.strictEqual(pkg.version, "1.10.29");
 assert.ok(pkg.scripts && pkg.scripts.test);
 assert.strictEqual(pkg.devDependencies["@types/node"], "^26.0.0");
 assert.ok(!("chart.js" in pkg.dependencies));

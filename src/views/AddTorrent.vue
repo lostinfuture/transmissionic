@@ -2,9 +2,6 @@
   <ion-page>
     <ion-header>
       <ion-toolbar>
-        <ion-buttons slot="start">
-          <ion-back-button defaultHref="#" text="" @click="modalClose()"></ion-back-button>
-        </ion-buttons>
         <ion-title>{{ multiple ? Locale.addTorrents : Locale.addTorrent }}</ion-title>
         <ion-buttons slot="end">
           <ion-button @click="serverList()" fill="clear" :aria-label="Locale.servers">
@@ -12,6 +9,9 @@
           </ion-button>
           <ion-button @click="add()" fill="clear" :disabled="!connectionStatus.connected" :aria-label="Locale.add">
             <ion-icon slot="icon-only" :ios="checkmarkOutline" :md="checkmarkSharp"></ion-icon>
+          </ion-button>
+          <ion-button @click="modalClose()" fill="clear" aria-label="Close">
+            <ion-icon slot="icon-only" :ios="closeOutline" :md="closeSharp"></ion-icon>
           </ion-button>
         </ion-buttons>
       </ion-toolbar>
@@ -205,7 +205,6 @@ import {
   IonToolbar,
   IonButton,
   IonButtons,
-  IonBackButton,
   IonList,
   IonListHeader,
   IonItem,
@@ -260,7 +259,6 @@ export default defineComponent({
     IonToolbar,
     IonButton,
     IonButtons,
-    IonBackButton,
     IonList,
     IonListHeader,
     IonItem,

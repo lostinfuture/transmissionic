@@ -2,13 +2,13 @@
   <ion-page>
     <ion-header :translucent="true">
       <ion-toolbar>
-        <ion-buttons slot="start">
-          <ion-back-button defaultHref="#" text="" @click="modalClose()"></ion-back-button>
-        </ion-buttons>
         <ion-title>{{ Locale.settings }}</ion-title>
         <ion-buttons slot="end">
           <ion-button @click="saveSettings()" fill="clear" aria-label="Save">
             <ion-icon slot="icon-only" :ios="saveOutline" :md="saveSharp"></ion-icon>
+          </ion-button>
+          <ion-button @click="modalClose()" fill="clear" aria-label="Close">
+            <ion-icon slot="icon-only" :ios="closeOutline" :md="closeSharp"></ion-icon>
           </ion-button>
         </ion-buttons>
       </ion-toolbar>
@@ -593,7 +593,6 @@ import {
   IonButton,
   IonPage,
   IonInput,
-  IonBackButton,
   IonToggle,
   IonCheckbox
 } from '@ionic/vue';
@@ -607,7 +606,9 @@ import {
   pencilOutline,
   pencilSharp,
   addOutline,
-  addSharp
+  addSharp,
+  closeOutline,
+  closeSharp
 } from 'ionicons/icons';
 import TabController from '../services/TabController';
 import { TransmissionRPC } from "../services/TransmissionRPC";
@@ -686,7 +687,6 @@ export default defineComponent({
     IonButton,
     IonPage,
     IonInput,
-    IonBackButton,
     IonToggle,
     IonCheckbox
   },
@@ -816,7 +816,9 @@ export default defineComponent({
       pencilOutline,
       pencilSharp,
       addOutline,
-      addSharp
+      addSharp,
+      closeOutline,
+      closeSharp
     }
   },
   created() {

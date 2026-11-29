@@ -172,19 +172,19 @@ ion-toolbar ion-title {
 ion-modal ion-toolbar ion-title,
 .ios ion-modal ion-toolbar ion-title,
 .md ion-modal ion-toolbar ion-title {
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  padding-inline: 88px !important;
-  padding-block: 0 !important;
-  margin: 0 !important;
-  text-align: center !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
+  position: static !important;
+  inset: auto !important;
+  flex: 1 1 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: var(--control-height) !important;
+  padding-inline: 4px 8px !important;
+  text-align: start !important;
+  justify-content: flex-start !important;
   pointer-events: none !important;
-  box-sizing: border-box !important;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 ion-toolbar ion-buttons {

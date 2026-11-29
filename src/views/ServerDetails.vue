@@ -2,9 +2,6 @@
   <ion-page>
     <ion-header :translucent="true">
       <ion-toolbar>
-        <ion-buttons slot="start">
-          <ion-back-button defaultHref="#" text="" @click="modalClose()"></ion-back-button>
-        </ion-buttons>
         <ion-title>{{ add ? Locale.newServer : Locale.serverDetails }}</ion-title>
         <ion-buttons slot="end">
           <ion-button @click="deleteSettings()" fill="clear" v-if="!add" :aria-label="Locale.actions.delete">
@@ -13,6 +10,9 @@
           <ion-button @click="saveSettings()" fill="clear" aria-label="Save">
             <ion-icon slot="icon-only" v-if="!add" :ios="saveOutline" :md="saveSharp"></ion-icon>
             <ion-icon slot="icon-only" v-if="add" :ios="checkmarkOutline" :md="checkmarkSharp"></ion-icon>
+          </ion-button>
+          <ion-button @click="modalClose()" fill="clear" aria-label="Close">
+            <ion-icon slot="icon-only" :ios="closeOutline" :md="closeSharp"></ion-icon>
           </ion-button>
         </ion-buttons>
       </ion-toolbar>
@@ -103,8 +103,7 @@ import {
   IonButton,
   IonToggle,
   IonInput,
-  IonPage,
-  IonBackButton
+  IonPage
 } from '@ionic/vue';
 import {
   trashOutline,
@@ -112,7 +111,9 @@ import {
   saveOutline,
   saveSharp,
   checkmarkOutline,
-  checkmarkSharp
+  checkmarkSharp,
+  closeOutline,
+  closeSharp
 } from 'ionicons/icons';
 import * as _ from 'lodash';
 import { Locale } from "../services/Locale";
@@ -152,8 +153,7 @@ export default defineComponent({
     IonButton,
     IonToggle,
     IonInput,
-    IonPage,
-    IonBackButton
+    IonPage
   },
   setup() {
     Utils.pushState();
@@ -165,7 +165,9 @@ export default defineComponent({
       saveOutline,
       saveSharp,
       checkmarkOutline,
-      checkmarkSharp
+      checkmarkSharp,
+      closeOutline,
+      closeSharp
     }
   },
   mounted() {

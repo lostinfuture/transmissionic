@@ -2,13 +2,13 @@
   <ion-page>
     <ion-header :translucent="true">
         <ion-toolbar>
-            <ion-buttons slot="start">
-            <ion-back-button defaultHref="#" text="" @click="modalClose()"></ion-back-button>
-            </ion-buttons>
             <ion-title>{{ Locale.preset }}</ion-title>
             <ion-buttons slot="end">
             <ion-button @click="add()" fill="clear">
                 <ion-icon slot="icon-only" :ios="checkmarkOutline" :md="checkmarkSharp"></ion-icon>
+            </ion-button>
+            <ion-button @click="modalClose()" fill="clear" aria-label="Close">
+                <ion-icon slot="icon-only" :ios="closeOutline" :md="closeSharp"></ion-icon>
             </ion-button>
             </ion-buttons>
         </ion-toolbar>
@@ -90,7 +90,6 @@ import {
   IonButton,
   IonButtons,
   IonPage,
-  IonBackButton,
   IonIcon,
   IonList,
   IonListHeader,
@@ -103,7 +102,9 @@ import {
 } from '@ionic/vue';
 import {
   checkmarkOutline,
-  checkmarkSharp
+  checkmarkSharp,
+  closeOutline,
+  closeSharp
 } from 'ionicons/icons';
 import { defineComponent, inject } from 'vue';
 import Autocomplete from './components/Autocomplete.vue';
@@ -123,7 +124,6 @@ export default defineComponent({
         IonButton,
         IonButtons,
         IonPage,
-        IonBackButton,
         IonIcon,
         IonList,
         IonListHeader,
@@ -161,7 +161,9 @@ export default defineComponent({
             Locale,
             TransmissionRPC,
             checkmarkOutline,
-            checkmarkSharp
+            checkmarkSharp,
+            closeOutline,
+            closeSharp
         }
     },
     async created() {

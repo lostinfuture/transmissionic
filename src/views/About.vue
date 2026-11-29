@@ -2,10 +2,12 @@
   <ion-page>
     <ion-header :translucent="true">
       <ion-toolbar>
-        <ion-buttons slot="start">
-          <ion-back-button defaultHref="#" text="" @click="modalClose()"></ion-back-button>
-        </ion-buttons>
         <ion-title>{{ Locale.about.about }}</ion-title>
+        <ion-buttons slot="end">
+          <ion-button @click="modalClose()" fill="clear" aria-label="Close">
+            <ion-icon slot="icon-only" :ios="closeOutline" :md="closeSharp"></ion-icon>
+          </ion-button>
+        </ion-buttons>
       </ion-toolbar>
     </ion-header>
     <ion-content :fullscreen="true" class="ion-padding" ref="content">
@@ -55,12 +57,13 @@ import {
   IonButton,
   IonButtons,
   IonPage,
-  IonBackButton,
+  IonIcon,
   IonList,
   IonListHeader,
   IonItem,
   IonLabel
 } from '@ionic/vue';
+import { closeOutline, closeSharp } from 'ionicons/icons';
 import { defineComponent } from 'vue';
 import { Locale } from "../services/Locale";
 import { Utils } from "../services/Utils";
@@ -75,7 +78,7 @@ export default defineComponent({
     IonButton,
     IonButtons,
     IonPage,
-    IonBackButton,
+    IonIcon,
     IonList,
     IonListHeader,
     IonItem,
@@ -95,6 +98,8 @@ export default defineComponent({
     return {
       Locale,
       Utils,
+      closeOutline,
+      closeSharp,
       iconSrc: "./assets/icon/favicon.png" // Force Vue.js to load relative path without transformAssetUrls
     }
   },
