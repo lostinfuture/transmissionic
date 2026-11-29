@@ -1182,20 +1182,63 @@ ion-action-sheet.torrent-menu .action-sheet-button.action-sheet-destructive {
   color: var(--negative);
 }
 
-ion-action-sheet.torrent-menu .action-sheet-title {
-  background: var(--raised);
-  color: var(--ink);
+ion-action-sheet.torrent-menu .action-sheet-title,
+ion-action-sheet.torrent-menu .action-sheet-title.sc-ion-action-sheet-md,
+ion-action-sheet.torrent-menu .action-sheet-title.sc-ion-action-sheet-ios {
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px;
+  background: var(--surface);
+  color: var(--ink) !important;
   font-family: var(--font);
-  font-size: var(--fs-section);
-  font-weight: 600;
+  font-size: var(--fs-section) !important;
+  font-weight: 600 !important;
   letter-spacing: -0.01em;
-  line-height: 1.3;
-  min-height: 42px;
-  padding: 10px 16px;
+  line-height: 1.25;
+  min-height: 52px;
+  padding: 6px 6px 6px 16px !important;
   border-bottom: 1px solid var(--line);
+  text-align: start !important;
   white-space: nowrap;
+}
+
+ion-action-sheet.torrent-menu .torrent-menu-caption {
+  flex: 1 1 auto;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+ion-action-sheet.torrent-menu .torrent-menu-close {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+ion-action-sheet.torrent-menu .torrent-menu-close:hover {
+  background: var(--raised);
+}
+
+ion-action-sheet.torrent-menu .torrent-menu-close:active {
+  background: var(--active);
+}
+
+ion-action-sheet.torrent-menu .torrent-menu-close svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+  pointer-events: none;
 }
 
 .info-block.code {

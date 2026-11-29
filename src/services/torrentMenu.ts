@@ -1,6 +1,7 @@
 // Every action menu is the same centred card. Ionic's own sheet animation
 // slides that card up from the bottom, so these builders only fade it.
-// A Cancel row is omitted: tapping outside the card dismisses it.
+// The caption sits on the left and a close icon on the right. A Cancel row
+// is omitted: the icon and a tap outside the card both dismiss it.
 import { actionSheetController, createAnimation } from "@ionic/vue";
 
 type MenuButton = {
@@ -9,7 +10,15 @@ type MenuButton = {
   handler?: () => boolean | void | Promise<boolean | void>;
 };
 
-export async function openMenu(options: { header?: string; buttons: MenuButton[] }) {
+type MenuSheet = HTMLElement & {
+  dismiss: (data?: unknown, role?: string) => Promise<boolean>;
+};
+
+const CLOSE_PATH =
+  "M400 145.49 366.51 112 256 222.51 145.49 112 112 145.49 222.51 256 112 366.51 145.49 400 256 289.49 366.51 400 400 366.51 289.49 256 400 145.49z";
+
+export async function openMenu(options: { header: string; buttons: MenuButton[] }) {
+  const header = options.header;
   const buttons = options.buttons
     .filter((button) => button.role !== "cancel")
     .map((button) => ({
@@ -18,13 +27,52 @@ export async function openMenu(options: { header?: string; buttons: MenuButton[]
       handler: button.handler,
     }));
   const sheet = await actionSheetController.create({
-    header: options.header,
+    header,
     buttons,
     cssClass: "torrent-menu",
     enterAnimation: torrentMenuEnter,
     leaveAnimation: torrentMenuLeave,
   });
+  mountMenuCaption(sheet, header);
+  sheet.addEventListener("ionActionSheetWillPresent", () => mountMenuCaption(sheet, header));
   return sheet.present();
+}
+
+function mountMenuCaption(sheet: MenuSheet, header: string) {
+  const title = sheet.querySelector(".action-sheet-title");
+  if (!title || title.querySelector(".torrent-menu-close")) return;
+
+  const label = document.createElement("span");
+  label.className = "torrent-menu-caption";
+  label.textContent = header;
+  if (title.id) {
+    label.id = `${title.id}-label`;
+    sheet.setAttribute("aria-labelledby", label.id);
+  }
+
+  const close = document.createElement("button");
+  close.type = "button";
+  close.className = "torrent-menu-close";
+  close.setAttribute("aria-label", "Close");
+  close.append(closeIcon());
+  close.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    void sheet.dismiss();
+  });
+
+  title.replaceChildren(label, close);
+}
+
+function closeIcon(): SVGSVGElement {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 512 512");
+  svg.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  path.setAttribute("fill", "currentColor");
+  path.setAttribute("d", CLOSE_PATH);
+  svg.append(path);
+  return svg;
 }
 
 function overlayFade(baseEl: HTMLElement, opening: boolean) {

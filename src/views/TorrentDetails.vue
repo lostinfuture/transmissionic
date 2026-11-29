@@ -471,7 +471,10 @@ export default defineComponent({
         },
       ]
 
-      return openMenu({ buttons });
+      return openMenu({
+        header: this.privateState.details.name,
+        buttons,
+      });
     },
     copyMagnet() {
       Utils.clipboardCopy(this.privateState.details.magnetLink)
