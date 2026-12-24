@@ -164,12 +164,7 @@ import {
   formatEgressLocation,
   formatEgressTitle,
 } from "../../services/EgressInfo";
-import {
-  STATS_HISTORY_MAX_SAMPLES,
-  STATS_INTERVAL_MS,
-  StatsSample,
-  buildGraphSamples,
-} from "../../services/statsHistory";
+import { STATS_INTERVAL_MS, StatsSample } from "../../services/statsHistory";
 
 interface Point {
   x: number;
@@ -259,7 +254,7 @@ export default defineComponent({
       height: 84,
       topPad: 14,
       bottomPad: 2,
-      sampleCount: STATS_HISTORY_MAX_SAMPLES,
+      sampleCount: 30,
       history: [] as Array<Array<number | null>>,
       sessionStats: null as Record<string, any> | null,
       hoverIndex: null as number | null,
@@ -313,8 +308,28 @@ export default defineComponent({
       return formatEgressTitle(this.egress);
     },
     normalizedSamples(): StatsSample[] {
+      const now = Date.now();
       const raw = this.history.length > 0 ? this.history : TransmissionRPC.statsHistory || [];
-      return buildGraphSamples(raw, Date.now(), this.sampleCount, STATS_INTERVAL_MS);
+      const count = this.sampleCount;
+      const result: StatsSample[] = [];
+      const padCount = Math.max(0, count - raw.length);
+      for (let i = 0; i < padCount; i++) {
+        result.push({
+          dl: 0,
+          ul: 0,
+          ts: now - (count - 1 - i) * STATS_INTERVAL_MS,
+        });
+      }
+      const tail = raw.slice(-count);
+      for (let i = 0; i < tail.length; i++) {
+        const entry = tail[i] || [0, 0];
+        result.push({
+          dl: Math.max(0, Number(entry[0]) || 0),
+          ul: Math.max(0, Number(entry[1]) || 0),
+          ts: Number(entry[2]) || now - (tail.length - 1 - i) * STATS_INTERVAL_MS,
+        });
+      }
+      return result;
     },
     activeDownloadSpeed(): number {
       if (this.hoverIndex !== null && this.normalizedSamples[this.hoverIndex]) {
