@@ -116,7 +116,7 @@ assert.ok(menuCss.includes(".torrent-menu-bar"));
 assert.ok(menuCss.includes("display: none !important"));
 
 const pkg = JSON.parse(read("package.json"));
-assert.strictEqual(pkg.version, "1.10.37");
+assert.strictEqual(pkg.version, "1.10.38");
 assert.ok(css.includes("ion-toast::part(message)"));
 const utilsSource = read("src/services/Utils.ts");
 assert.ok(utilsSource.includes("name:port"));

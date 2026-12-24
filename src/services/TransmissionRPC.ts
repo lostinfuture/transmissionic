@@ -6,6 +6,14 @@ import * as _ from 'lodash';
 import { Emitter } from "./Emitter";
 import { buildRequest, normalizeResponse, shouldFallbackToLegacy } from "./rpcProtocol";
 import { PageLocation, resolveEndpoint, rpcRequestUrl } from "./rpcUrl";
+import {
+  STATS_INTERVAL_MS,
+  StatsHistoryEntry,
+  appendStatsSample,
+  loadStatsHistory,
+  saveStatsHistory,
+  statsStorageKey,
+} from "./statsHistory";
 
 declare const Buffer: any
 
@@ -24,7 +32,8 @@ class TRPC {
   persistentData: any;
   persistentDataValid=false;
   sessionStats: any;
-  statsHistory: Array<Array<number|null>>=[];
+  statsHistory: StatsHistoryEntry[]=[];
+  statsKey = "";
   useJsonRpc = true;
 
   constructor() {
@@ -85,10 +94,11 @@ class TRPC {
   }
 
   async setSessionStatsRefreshInterval(): Promise<void> {
-    const now = Date.now();
-    this.statsHistory = Array.from({ length: 30 }, (_, i) => [0, 0, now - (29 - i) * 5000]);
+    this.statsKey = statsStorageKey(this.options);
+    const storage = typeof localStorage !== "undefined" ? localStorage : null;
+    this.statsHistory = loadStatsHistory(storage, this.statsKey, Date.now());
     clearInterval(sessionStatsRefreshInterval);
-    sessionStatsRefreshInterval = setInterval(() => this.getSessionStats(),5000);
+    sessionStatsRefreshInterval = setInterval(() => this.getSessionStats(), STATS_INTERVAL_MS);
     await this.getSessionStats();
   }
 
@@ -130,8 +140,11 @@ class TRPC {
   }
 
   addStatsHistory(downloadSpeed: number|null,uploadSpeed: number|null) {
-    this.statsHistory.push([downloadSpeed,uploadSpeed,Date.now()]);
-    this.statsHistory=this.statsHistory.slice(-30);
+    this.statsHistory = appendStatsSample(this.statsHistory, downloadSpeed, uploadSpeed, Date.now());
+    const storage = typeof localStorage !== "undefined" ? localStorage : null;
+    if (this.statsKey) {
+      saveStatsHistory(storage, this.statsKey, this.statsHistory);
+    }
     Emitter.emit("session-stats", {
       sessionStats: this.sessionStats,
       statsHistory: this.statsHistory
